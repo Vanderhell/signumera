@@ -1,52 +1,76 @@
 # Signumera
+
 ![CI](https://github.com/Vanderhell/signumera/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg) ![Language](https://img.shields.io/badge/language-C99-informational.svg)
 
 ![Signumera banner](docs/banner.svg)
 
-Embedded filtering, pulse analysis, windowing and signal measurements.
+Signumera is a portable C99 library of deterministic signal, pulse and fixed-point measurement operations for embedded firmware. Its 20 standalone functions cover FIR coefficient analysis, second-order IIR checks, PCM measurements, modular time windows and phase/cycle tracking.
 
-## Why it exists
+## Functional groups
 
-Signal firmware needs deterministic sample-by-sample operations with caller-owned state.
+- **FIR analysis:** coefficient absolute sum, DC and Nyquist gain, tap energy, symmetry and antisymmetry checks.
+- **IIR biquad analysis:** coefficient normalization, DC response and second-order stability.
+- **Sample measurements:** signed PCM peak and rounded RMS.
+- **Pulse and phase timing:** edge duty/frequency, modular interval overlap, pulse-period tracking and Q0.32 cycle counting.
+- **Fixed-point ratios:** signed division and unsigned ratio conversion with nearest-even rounding.
 
-## What is included
+## Engineering properties
 
-- Portable C99-oriented implementation.
-- Deterministic integer or fixed-point behavior documented at function level.
-- No mandatory heap, threads or operating-system services.
-- Separate translation units for selective linking.
+- Strict C99 production source with fixed-width integer and fixed-point APIs.
+- Deterministic calculations with explicit caller-owned buffers and state.
+- No required heap allocation, operating-system services, threads or third-party libraries.
+- One implementation translation unit per public function for selective linking.
 
 ## Quick start
 
-```sh
-cmake -S . -B build -DSIGNUMERA_BUILD_TESTS=ON
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
+```c
+#include <signumera/signal/edge_duty_q.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint32_t duty_q16 = 0u;
+    if (!signumera_edge_duty_q(250u, 1000u, &duty_q16)) {
+        return 1;
+    }
+    return duty_q16 == 16384u ? 0 : 1; /* Q16 representation of 0.25 */
+}
 ```
 
-For a minimal integration, include only the required public header and compile the matching source unit.
+## Build and test
+
+```sh
+cmake -S . -B build -DSIGNUMERA_BUILD_TESTS=ON -DSIGNUMERA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure -C Release
+```
+
+Tests and examples are disabled by default when included as a dependency. The project requires only a C compiler unless its optional C++ public-header smoke test is enabled.
+
+## Integration
+
+Installed CMake package:
+
+```cmake
+find_package(Signumera CONFIG REQUIRED)
+target_link_libraries(firmware PRIVATE Signumera::Signumera)
+```
+
+`add_subdirectory()` is also supported. For direct source integration, include `<signumera/signal/edge_duty_q.h>` and compile `src/signumera_edge_duty_q.c` with the application. Other operations use the matching header and source unit; inspect the API reference for any supporting dependencies.
+
+## Validation
+
+All 20 functions have direct enabled host tests. The deterministic differential suite runs 100,000 fixed-seed cases across the public operations. Exact compiler, sanitizer, hardware and measurement status is recorded in [TESTING.md](docs/TESTING.md), [AUDIT.md](docs/AUDIT.md) and [PERFORMANCE.md](docs/PERFORMANCE.md). Historical ESP32-S3 measurements are clearly separated from current-revision verification.
 
 ## Documentation
 
 | Need | Read |
 |---|---|
-| Choose a primitive | [Family guide](docs/FAMILY_GUIDE.md) |
-| Check every function and contract | [API reference](docs/API_REFERENCE.md) |
-| Reproduce tests and see validation limits | [Testing report](docs/TESTING.md) |
-| Review design and dependencies | [Architecture](docs/ARCHITECTURE.md) |
-| See measured or pending performance data | [Performance](docs/PERFORMANCE.md) |
-
-## At a glance
-
-The public surface consists of 20 headers and 20 callable API entries under include/. Implementations are in src/ and tests are in tests/. State, buffers and output ownership are explicit in each header contract.
-
-The CMake test option is SIGNUMERA_BUILD_TESTS. The library has no mandatory third-party dependency. Platform-specific link requirements are documented in CMake and the affected API header.
-
-## Validation status
-
-The audit suite includes 19 CTest targets, including a fixed-seed 100,000-iteration independent-reference test for all 20 APIs. GCC, Clang, MSVC Debug/Release, and hosted GCC/Clang AddressSanitizer and UndefinedBehaviorSanitizer jobs passed. On ESP32-S3, all 20 APIs passed a functional run; a separate benchmark recorded per-operation cycles and build footprint. See [performance](docs/PERFORMANCE.md) and the [audit register](docs/AUDIT.md) for exact setup and limits.
-
-Detailed overflow, rounding, invalid-input, memory-ownership and state rules are defined by the public headers and API reference. Do not infer them from the product name alone.
+| Choose an operation | [Family guide](docs/FAMILY_GUIDE.md) |
+| Review every contract | [API reference](docs/API_REFERENCE.md) |
+| Reproduce validation | [Testing](docs/TESTING.md) |
+| Review design | [Architecture](docs/ARCHITECTURE.md) |
+| Review embedded measurements | [Performance](docs/PERFORMANCE.md) |
 
 ## License
 
