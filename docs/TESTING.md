@@ -5,8 +5,8 @@
 Every one of the 20 public functions has a direct call in an enabled test.
 The suite contains 19 behavior programs, 20 independent C public-header
 builds and one C++ aggregate-header/link smoke test: 40 CTest entries.
-Release test targets explicitly undefine `NDEBUG`, so existing assertion-based
-checks remain active.
+Checks use explicit conditions and remain active in Release; the tests do not
+rely on `assert`.
 
 `test_differential.c` runs 100,000 deterministic seeded iterations through
 the API set and compares results with separately expressed mathematical
