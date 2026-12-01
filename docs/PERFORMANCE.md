@@ -2,7 +2,7 @@
 
 ## Historical ESP32-S3 measurements
 
-The measurements below are from the pre-namespace implementation on an
+The measurements below are from an earlier source revision on an
 ESP32-S3 revision v0.2 with Arduino ESP32 core 3.3.10 at 240 MHz. The benchmark
 compiled the library C units with `-Os`. Each case ran 20,000 iterations in
 five repeats; the table reports median integer cycles per call. Timing includes
@@ -32,9 +32,8 @@ not isolated instruction costs or worst-case execution-time guarantees.
 | `signumera_ratio_round_even_u32` | 43 | 0.18 µs |
 | `signumera_wave_cycle_count_u32` | 49 | 0.20 µs |
 
-These figures were collected before API namespacing. The implementation bodies
-were preserved by the migration; a normalized comparison found no algorithm
-changes. The current revision has not been separately benchmarked on device.
+These are historical figures. The current source has not been separately
+benchmarked on device.
 
 ## Flash and RAM
 

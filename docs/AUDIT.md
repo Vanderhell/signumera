@@ -26,13 +26,9 @@ declared signatures are listed in [API_REFERENCE.md](API_REFERENCE.md).
   precision. No global approximation bound is claimed beyond exact integer
   contracts.
 
-No production algorithm was changed during API namespacing or CMake
-productization. A normalized text comparison against the pre-migration source
-confirmed all 20 implementation bodies were otherwise identical.
-
 ## Current host validation
 
-Executed on 2026-11-28 after namespace and build-system migration:
+Executed on 2026-11-28:
 
 | Toolchain/configuration | Result |
 |---|---|
@@ -50,10 +46,8 @@ and runs one C++ aggregate-header/link smoke test.
 
 ## Hardware evidence and limits
 
-A historical ESP32-S3 firmware run on the pre-namespace implementation called
-all 20 APIs and emitted `SIGNUMERA_HW_PASS`. The current migration changed
-names and file paths; the implementation bodies match after that systematic
-renaming. This report is historical evidence and not a new current-revision
+A historical ESP32-S3 firmware run called all 20 APIs and emitted
+`SIGNUMERA_HW_PASS`. This is historical evidence, not a new current-source
 hardware execution. Historical performance and memory data are in
 [PERFORMANCE.md](PERFORMANCE.md).
 

@@ -40,7 +40,7 @@ Change `address` to `undefined` for UBSan.
 
 ## Current local host results
 
-Executed on 2026-11-28 against the namespaced CMake tree:
+Executed on 2026-11-28:
 
 | Compiler/configuration | Result |
 |---|---|
@@ -53,18 +53,14 @@ Executed on 2026-11-28 against the namespaced CMake tree:
 | Linux Clang | NOT RUN locally; enabled in GitHub Actions |
 | ASan / UBSan | NOT RUN locally on Windows; current-commit remote results pending |
 
-An earlier hosted workflow passed all eight jobs for the pre-productization
-revision. The updated workflow must be checked on the current commit before
-reporting remote CI status.
+The table contains local results. It does not report a current remote CI run.
 
 ## ESP32-S3 evidence
 
-Historical evidence: the pre-namespace implementation was tested on an
-ESP32-S3 using Arduino ESP32 core 3.3.10. Its validation firmware exercised
-all 20 functions and emitted `SIGNUMERA_HW_PASS`. The current migration only
-renamed public symbols, headers and file paths; a normalized comparison found
-the 20 implementation bodies unchanged. This is historical device evidence,
-not a newly executed current-revision firmware run.
+Historical evidence: an earlier source revision was tested on an ESP32-S3
+using Arduino ESP32 core 3.3.10. Its validation firmware exercised all 20
+functions and emitted `SIGNUMERA_HW_PASS`. This is historical device evidence,
+not a newly executed current-source firmware run.
 
 The same historical validation includes five repeated timing runs per API at
 240 MHz with `-Os`, plus linker-map and RAM observations. Values and limits
