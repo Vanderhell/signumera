@@ -112,7 +112,7 @@ bool signumera_fir_gain_dc_q(const int32_t *coefficients, uint32_t count,
                       int64_t *gain_q);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_gain.c`](../tests/test_gain.c)
+**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_gain.c`](../tests/test_gain.c). The seeded differential suite checks 100,000 iterations against an independently accumulated int64 coefficient sum; direct boundary tests include INT32_MIN/INT32_MAX, empty input, NULL and output preservation. GCC and MSVC Debug/Release targeted tests passed.
 
 ### signumera_fir_gain_nyquist_q
 
@@ -205,7 +205,7 @@ bool signumera_iir_biquad_normalize_q(int32_t b0_q, int32_t b1_q, int32_t b2_q,
                                signumera_iir_biquad_normalized_q *normalized);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_iir_normalize.c`](../tests/test_iir_normalize.c)
+**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_iir_normalize.c`](../tests/test_iir_normalize.c). The seeded suite compares five normalized coefficients against long-double nearest-even references in 100,000 iterations; direct cases cover zero denominator, invalid fractional bits, overflow and failure preservation. GCC and MSVC Debug/Release targeted tests passed.
 
 ### signumera_iir_stability2_check_q
 
