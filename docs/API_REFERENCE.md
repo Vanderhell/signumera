@@ -278,7 +278,7 @@ Header: [`pcm_rms_i32.h`](../include/signumera/signal/pcm_rms_i32.h)
 bool signumera_pcm_rms_i32(const int32_t *samples, uint32_t count, uint32_t *rms);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_pcm_rms.c`](../tests/test_pcm_rms.c)
+**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_pcm_rms.c`](../tests/test_pcm_rms.c). `test_pcm_rms.c` includes 100,000 fixed-seed blocks (1–16 bounded samples) checked against an independent exact integer-square-root and nearest-even reference, plus `INT32_MIN`/`INT32_MAX`, empty/null inputs, and failure-output preservation. Targeted GCC Debug/Release and MSVC Debug/Release tests passed.
 
 ### signumera_pulse_period_track_u32
 
