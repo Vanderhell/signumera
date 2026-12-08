@@ -52,7 +52,6 @@ bool signumera_edge_duty_q(uint32_t high_ticks, uint32_t period_ticks,
                     uint32_t *duty_q16);
 ```
 
-**Direct tests:** [`test_composition.c`](../tests/test_composition.c), [`test_differential.c`](../tests/test_differential.c)
 
 ### signumera_edge_frequency_q
 
@@ -67,7 +66,6 @@ bool signumera_edge_frequency_q(uint32_t timer_hz, uint32_t period_ticks,
                          uint32_t *frequency_q16);
 ```
 
-**Direct tests:** [`test_composition.c`](../tests/test_composition.c), [`test_differential.c`](../tests/test_differential.c)
 
 ### signumera_fir_abs_sum_coeff_q
 
@@ -82,7 +80,6 @@ bool signumera_fir_abs_sum_coeff_q(const int32_t *coefficients, uint32_t count,
                             uint64_t *sum_abs_q);
 ```
 
-**Direct tests:** [`test_abs_sum.c`](../tests/test_abs_sum.c), [`test_differential.c`](../tests/test_differential.c)
 
 ### signumera_fir_antisymmetry_check_q
 
@@ -97,7 +94,6 @@ bool signumera_fir_antisymmetry_check_q(const int32_t *coefficients, uint32_t co
                                  bool *antisymmetric);
 ```
 
-**Direct tests:** [`test_antisymmetry.c`](../tests/test_antisymmetry.c), [`test_differential.c`](../tests/test_differential.c)
 
 ### signumera_fir_gain_dc_q
 
@@ -112,7 +108,6 @@ bool signumera_fir_gain_dc_q(const int32_t *coefficients, uint32_t count,
                       int64_t *gain_q);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_gain.c`](../tests/test_gain.c). The seeded differential suite checks 100,000 iterations against an independently accumulated int64 coefficient sum; direct boundary tests include INT32_MIN/INT32_MAX, empty input, NULL and output preservation. GCC and MSVC Debug/Release targeted tests passed.
 
 ### signumera_fir_gain_nyquist_q
 
@@ -127,7 +122,6 @@ bool signumera_fir_gain_nyquist_q(const int32_t *coefficients, uint32_t count,
                            int64_t *response_q);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_gain.c`](../tests/test_gain.c)
 
 ### signumera_fir_symmetry_check_q
 
@@ -142,7 +136,6 @@ bool signumera_fir_symmetry_check_q(const int32_t *coefficients, uint32_t count,
                              bool *symmetric);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_fir_symmetry.c`](../tests/test_fir_symmetry.c)
 
 ### signumera_fir_tap_energy_q
 
@@ -157,7 +150,6 @@ bool signumera_fir_tap_energy_q(const int32_t *coefficients, uint32_t count,
                          uint64_t *energy_q2);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_fir_energy.c`](../tests/test_fir_energy.c)
 
 ### signumera_frequency_bin_from_hz_u32
 
@@ -172,7 +164,6 @@ bool signumera_frequency_bin_from_hz_u32(uint32_t frequency_hz, uint32_t sample_
                                   uint32_t transform_length, uint32_t *bin);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_frequency_bin.c`](../tests/test_frequency_bin.c)
 
 ### signumera_iir_biquad_dc_q
 
@@ -188,7 +179,6 @@ bool signumera_iir_biquad_dc_q(int32_t b0_q, int32_t b1_q, int32_t b2_q,
                         unsigned fractional_bits, int32_t *gain_q);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_iir_biquad_dc.c`](../tests/test_iir_biquad_dc.c)
 
 ### signumera_iir_biquad_normalize_q
 
@@ -205,7 +195,6 @@ bool signumera_iir_biquad_normalize_q(int32_t b0_q, int32_t b1_q, int32_t b2_q,
                                signumera_iir_biquad_normalized_q *normalized);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_iir_normalize.c`](../tests/test_iir_normalize.c). The seeded suite compares five normalized coefficients against long-double nearest-even references in 100,000 iterations; direct cases cover zero denominator, invalid fractional bits, overflow and failure preservation. GCC and MSVC Debug/Release targeted tests passed.
 
 ### signumera_iir_stability2_check_q
 
@@ -220,7 +209,6 @@ bool signumera_iir_stability2_check_q(int32_t a1_q, int32_t a2_q,
                                unsigned fractional_bits, bool *stable);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_iir_stability.c`](../tests/test_iir_stability.c)
 
 ### signumera_mod_interval_contains_u32
 
@@ -235,7 +223,6 @@ bool signumera_mod_interval_contains_u32(uint32_t start, uint32_t end,
                                   uint32_t point);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_mod_interval.c`](../tests/test_mod_interval.c)
 
 ### signumera_mod_window_overlap_u32
 
@@ -250,7 +237,6 @@ bool signumera_mod_window_overlap_u32(uint32_t a_start, uint32_t a_end,
                                uint32_t b_start, uint32_t b_end);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_mod_window_overlap.c`](../tests/test_mod_window_overlap.c)
 
 ### signumera_pcm_peak_i32
 
@@ -264,7 +250,6 @@ Header: [`pcm_peak_i32.h`](../include/signumera/signal/pcm_peak_i32.h)
 bool signumera_pcm_peak_i32(const int32_t *samples, size_t count, uint32_t *peak);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_pcm_peak.c`](../tests/test_pcm_peak.c)
 
 ### signumera_pcm_rms_i32
 
@@ -278,7 +263,6 @@ Header: [`pcm_rms_i32.h`](../include/signumera/signal/pcm_rms_i32.h)
 bool signumera_pcm_rms_i32(const int32_t *samples, uint32_t count, uint32_t *rms);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_pcm_rms.c`](../tests/test_pcm_rms.c). `test_pcm_rms.c` includes 100,000 fixed-seed blocks (1–16 bounded samples) checked against an independent exact integer-square-root and nearest-even reference, plus `INT32_MIN`/`INT32_MAX`, empty/null inputs, and failure-output preservation. Targeted GCC Debug/Release and MSVC Debug/Release tests passed.
 
 ### signumera_pulse_period_track_u32
 
@@ -293,7 +277,6 @@ bool signumera_pulse_period_track_u32(signumera_pulse_period_state *state, uint3
                               uint32_t *period, bool *ready);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_pulse_period.c`](../tests/test_pulse_period.c)
 
 ### signumera_q_div_round_even
 
@@ -308,7 +291,6 @@ bool signumera_q_div_round_even(int32_t a, int32_t b, unsigned fractional_bits,
                          int32_t *quotient);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_q_div.c`](../tests/test_q_div.c)
 
 ### signumera_ratio_round_even_u32
 
@@ -323,7 +305,6 @@ bool signumera_ratio_round_even_u32(uint32_t numerator, uint32_t denominator,
                              uint32_t *rounded);
 ```
 
-**Direct tests:** [`test_differential.c`](../tests/test_differential.c), [`test_ratio.c`](../tests/test_ratio.c)
 
 ### signumera_wave_cycle_count_u32
 
@@ -339,7 +320,6 @@ bool signumera_wave_cycle_count_u32(uint32_t *phase_q0_32,
                              uint32_t *completed_cycles);
 ```
 
-**Direct tests:** [`test_cycle_count.c`](../tests/test_cycle_count.c), [`test_differential.c`](../tests/test_differential.c)
 
 ## Public types
 

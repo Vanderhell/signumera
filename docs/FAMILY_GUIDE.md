@@ -7,5 +7,3 @@ Signumera is split into three functional groups. Use the [API reference](API_REF
 - **PCM, ratios and modular intervals:** `signumera_mod_interval_contains_u32`, `signumera_mod_window_overlap_u32`, `signumera_pcm_peak_i32`, `signumera_pcm_rms_i32`, `signumera_q_div_round_even`, `signumera_ratio_round_even_u32`.
 
 Each API is a standalone C99 function with caller-owned buffers and state. The library requires no operating-system service or dynamic allocation.
-
-See [testing](TESTING.md) and the [audit register](AUDIT.md) for validation coverage and limits.

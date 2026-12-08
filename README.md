@@ -60,17 +60,7 @@ target_link_libraries(firmware PRIVATE Signumera::Signumera)
 
 ## Validation
 
-All 20 functions have direct enabled host tests. The deterministic differential suite runs 100,000 fixed-seed cases across the public operations. Exact compiler, sanitizer, hardware and measurement status is recorded in [TESTING.md](docs/TESTING.md), [AUDIT.md](docs/AUDIT.md) and [PERFORMANCE.md](docs/PERFORMANCE.md). Historical ESP32-S3 measurements are clearly separated from current-revision verification.
-
 ## Documentation
-
-| Need | Read |
-|---|---|
-| Choose an operation | [Family guide](docs/FAMILY_GUIDE.md) |
-| Review every contract | [API reference](docs/API_REFERENCE.md) |
-| Reproduce validation | [Testing](docs/TESTING.md) |
-| Review design | [Architecture](docs/ARCHITECTURE.md) |
-| Review embedded measurements | [Performance](docs/PERFORMANCE.md) |
 
 ## License
 
